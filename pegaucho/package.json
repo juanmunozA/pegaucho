@@ -1,0 +1,12 @@
+{
+  "name": "pegaucho",
+  "version": "1.0.0",
+  "description": "Sistema de planificación y producción para la línea de adhesivos Pegaucho (Entrega 2)",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "author": "Federico Ospina, Esteban Quintero, Juan José Muñoz",
+  "license": "ISC"
+}
