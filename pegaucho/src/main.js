@@ -10,9 +10,9 @@ const inspector = UsuarioFactory.crearUsuario("Inspector", "Federico");
 const tecnico = UsuarioFactory.crearUsuario("Tecnico", "Carlos");
 
 // ==== Registrados (PATRÓN OBSERVER) ====
-Notificador.Registrar("Supervisor", supervisor);
-Notificador.Registrar("Inspector", inspector);
-Notificador.Registrar("Tecnico", tecnico);
+Notificador.registrar("Supervisor", supervisor);
+Notificador.registrar("Inspector", inspector);
+Notificador.registrar("Tecnico", tecnico);
 
 // ==== MÓDULOS DEL SISTEMA ====
 const inventario = new Inventario();
@@ -48,4 +48,5 @@ setTimeout(() => {
   console.log("Estado final de máquinas:", mantenimiento.maquinas);
   console.log("\n=== 🏁 FIN DE SIMULACIÓN ===\n");
 }, 3000);
+
 
