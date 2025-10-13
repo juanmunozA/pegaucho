@@ -10,14 +10,31 @@ export class Mantenimiento {
   verificarMantenimiento() {
     this.maquinas.forEach((m) => {
       const porcentaje = (m.horasUso / m.horasMax) * 100;
-      if (porcentaje >= 80 && porcentaje < 90)
-        Notificador.enviar("Supervisor", ` ${m.nombre} alcanzó el 80% de su vida útil`);
-      else if (porcentaje >= 90 && porcentaje < 100)
-        Notificador.enviar("Supervisor", ` ${m.nombre} está al 90%`);
+
+      if (porcentaje >= 80 && porcentaje < 90) {
+        Notificador.enviar("Supervisor", ` ${m.nombre} está está al ${porcentaje}% de su vida útil.`);
+      } 
+      else if (porcentaje >= 90 && porcentaje < 100) {
+        Notificador.enviar("Supervisor", ` ${m.nombre} está está al ${porcentaje}% de su vida útil. Programar revisión preventiva.`);
+      } 
       else if (porcentaje >= 100) {
-        Notificador.enviar("Gerencia", ` ${m.nombre} requiere mantenimiento inmediato`);
         m.estado = "Bloqueada";
+        // Notificar tanto al Supervisor como al Técnico
+        Notificador.enviar("Supervisor", ` ${m.nombre} alcanzo el ${porcentaje}% de uso y requiere mantenimiento inmediato. Máquina bloqueada.`);
+        Notificador.enviar("Tecnico", ` ${m.nombre}  necesita intervención inmediata de mantenimiento.`);
+        this.realizarMantenimiento(m);
       }
     });
+  }
+
+  realizarMantenimiento(maquina) {
+    console.log(`\nRealizando mantenimiento en ${maquina.nombre}...`);
+    setTimeout(() => {
+      maquina.estado = "Operativa";
+      maquina.horasUso = 0;
+      console.log(` ${maquina.nombre} lista para producción.\n`);
+      Notificador.enviar("Supervisor", `${maquina.nombre} ha sido reparada y está nuevamente operativa.`);
+      Notificador.enviar("Tecnico", `${maquina.nombre} ha sido puesta en funcionamiento exitosamente.`);
+    }, 2000); // Simula tiempo de mantenimiento
   }
 }

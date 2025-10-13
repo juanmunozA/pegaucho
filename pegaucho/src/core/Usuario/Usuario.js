@@ -8,4 +8,8 @@ export class Usuario {
   mostrarInfo() {
     console.log(` ${this.rol}: ${this.nombre} (${this.email})`);
   }
+
+  notificar(mensaje) {
+    console.log(` [${this.rol} - ${this.nombre}] recibió notificación: ${mensaje}`);
+  }
 }
