@@ -1,18 +1,19 @@
 export class Notificador {
-  static suscriptores = {};
+  static registrados = {};
 
-  static suscribir(rol, usuario) {
-    if (!this.suscriptores[rol]) {
-      this.suscriptores[rol] = [];
+  static registrar(rol, usuario) {
+    if (!this.registrados[rol]) {
+      this.registrados[rol] = [];
     }
-    this.suscriptores[rol].push(usuario);
+    this.registrados[rol].push(usuario);
   }
 
   static enviar(rol, mensaje) {
-    if (this.suscriptores[rol]) {
-      this.suscriptores[rol].forEach(u => u.notificar(mensaje));
+    if (this.registrados[rol]) {
+      this.registrados[rol].forEach(u => u.notificar(mensaje));
     } else {
       console.log(` No hay suscriptores para el rol ${rol}. Mensaje: ${mensaje}`);
     }
   }
 }
+
